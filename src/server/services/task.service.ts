@@ -1,5 +1,5 @@
-import { taskRepository } from '@/server/repositories/task.repository'
 import { TRPCError } from '@trpc/server'
+import { taskRepository } from '../repository/task.repository'
 
 export const taskService = {
   getAll: () => {

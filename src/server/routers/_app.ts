@@ -1,5 +1,5 @@
 import { router } from '@/server/trpc'
-import { taskRouter } from '@/server/routers/task.router'
+import { taskRouter } from './taks.route'
 
 export const appRouter = router({
   task: taskRouter,
