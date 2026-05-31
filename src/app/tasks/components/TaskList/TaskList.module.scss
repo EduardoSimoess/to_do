@@ -1,0 +1,39 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.loadMore {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0;
+  min-height: 2rem;
+}
+
+.message {
+  font-size: 0.875rem;
+  color: #9ca3af;
+  text-align: center;
+  margin: 0;
+}
+
+.messageError {
+  font-size: 0.875rem;
+  color: #ef4444;
+  text-align: center;
+  margin: 0;
+}

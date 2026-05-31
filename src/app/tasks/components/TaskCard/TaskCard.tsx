@@ -1,27 +1,28 @@
 'use client'
 
-import { useState } from 'react'
 import { trpc } from '@/utils/trpc'
 import styles from './TaskCard.module.scss'
+import { useState } from 'react'
 
 interface TaskCardProps {
   id: string
   title: string
   description?: string | null
+  onEdit: () => void
 }
 
-export function TaskCard({ id, title, description }: TaskCardProps) {
+export function TaskCard({ id, title, description, onEdit }: TaskCardProps) {
   const [isExpanded, setIsExpanded] = useState(false)
+  const utils = trpc.useUtils()
 
-  const deleteTask = trpc.task.delete.useMutation()
-
-  const handleComplete = () => {
-    deleteTask.mutate({ id })
-  }
-
-  const handleEdit = () => {
-    // será implementado posteriormente
-  }
+  const deleteTask = trpc.task.delete.useMutation({
+    onSuccess: (_, { id }) => {
+      utils.task.getAll.setData(undefined, (old) => {
+        if (!old) return old
+        return old.filter((task) => task.id !== id)
+      })
+    },
+  })
 
   return (
     <div className={styles.container}>
@@ -44,16 +45,13 @@ export function TaskCard({ id, title, description }: TaskCardProps) {
       )}
 
       <div className={styles.actions}>
-        <button
-          className={styles.editButton}
-          onClick={handleEdit}
-        >
+        <button className={styles.editButton} onClick={onEdit}>
           Edit
         </button>
 
         <button
           className={styles.completeButton}
-          onClick={handleComplete}
+          onClick={() => deleteTask.mutate({ id })}
           disabled={deleteTask.isPending}
         >
           {deleteTask.isPending ? 'Completing...' : 'Complete'}

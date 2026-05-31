@@ -8,8 +8,11 @@ export function CreateTask() {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
 
+  const utils = trpc.useUtils()
+
   const createTask = trpc.task.create.useMutation({
     onSuccess: () => {
+      utils.task.getAll.invalidate()
       setTitle('')
       setDescription('')
     },
@@ -21,7 +24,7 @@ export function CreateTask() {
 
   return (
     <div className={styles.container}>
-      <h2 className={styles.heading}>Create a New Task!</h2>
+      <h2 className={styles.heading}>New Task</h2>
 
       <div className={styles.form}>
         <div className={styles.field}>
